@@ -489,7 +489,7 @@ docker run
 
 # 👨‍💻 Author
 
-**Nikhil Y**
+**Yogesh C**
 
 GitHub:
-https://github.com/Nikhiy
+https://github.com/yogeshreddy012006-spec
