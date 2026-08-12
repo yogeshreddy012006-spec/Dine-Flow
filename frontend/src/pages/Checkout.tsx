@@ -1,7 +1,11 @@
 import axios from "axios";
 import { useAppData } from "../context/AppContext";
 import { useEffect, useState } from "react";
-import { restaurantService, utilsService } from "../main";
+import {
+  restaurantService,
+  utilsService,
+  paymentService,
+} from "../main";
 import { useNavigate } from "react-router-dom";
 import type { ICart, IMenuItem, IRestaurant } from "../types";
 import toast from "react-hot-toast";
@@ -133,9 +137,12 @@ const Checkout = () => {
       const {orderId}=order
       try{
         await stripePromise;
-        const{data}=await axios.post(`${utilsService}/api/payment/stripe/create`,{
-          orderId
-        })
+        const { data } = await axios.post(
+        `${paymentService}/api/payment/create`,
+  {
+    orderId,
+  }
+);
         if(data.url){
           window.location.href=data.url
         }else{

@@ -53,18 +53,18 @@ export const addRestraunt=trycatch(async(req:AuthenticatedRequest,res)=>{
     }
 )
 
-const restaurant=await Restaurant.create({
+const restaurant = await Restaurant.create({
     name,
     description,
     phone,
-    image:uploadResult.url,
-    ownerId:user._id,
-    autoLocation:{
-        type:"Point",
-        coordinates:[Number(longitude),Number(latitude)],
+    image: uploadResult.url,
+    ownerId: user._id,
+    autoLocation: {
+        type: "Point",
+        coordinates: [Number(longitude), Number(latitude)],
         formattedAddress,
     },
-    isVerified:false,
+    isVerified: true, // Changed here
 });
 return res.status(201).json({
     message:"Restaurant created succesfully",

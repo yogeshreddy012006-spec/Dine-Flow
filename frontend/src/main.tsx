@@ -1,27 +1,28 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.tsx';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { AppProvider } from './context/AppContext.tsx';
-import "leaflet/dist/leaflet.css";
 import { SocketProvider } from './context/SocketContext.tsx';
+import "leaflet/dist/leaflet.css";
 
-export const authService='https://tomato-auth-latest.onrender.com'
-export const restaurantService='https://tomato-restaurant-1.onrender.com'
-export const utilsService='https://tomato-utils-gn83.onrender.com'
-export const realtimeService='https://realtime-service-waj9.onrender.com'
-export const riderService='https://rider-service-1kr6.onrender.com'
-export const adminService='https://tomato-admin-vw3v.onrender.com'
-
+// Local backend URLs
+export const authService = "http://localhost:5000";
+export const restaurantService = "http://localhost:5001";
+export const utilsService = "http://localhost:5002";
+export const realtimeService = "http://localhost:5003";
+export const riderService = "http://localhost:5004";
+export const adminService = "http://localhost:5005";
+export const paymentService = "http://localhost:5006";
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <GoogleOAuthProvider clientId="638233768044-99f7blj37iavuob63r7fvo6tjhc8b0ut.apps.googleusercontent.com">
+    <GoogleOAuthProvider clientId="936773385983-sg3forgksv77dt84vjs534i3ro7ms0n5.apps.googleusercontent.com">
       <AppProvider>
         <SocketProvider>
           <App />
         </SocketProvider>
       </AppProvider>
     </GoogleOAuthProvider>
-  </StrictMode>,
-)
+  </StrictMode>
+);

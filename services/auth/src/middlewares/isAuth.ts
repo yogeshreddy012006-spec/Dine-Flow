@@ -1,47 +1,61 @@
-import { Response,Request,NextFunction } from "express";
-import jwt,{JwtPayload} from 'jsonwebtoken'
-import {IUser} from '../model/User.js'
+import { Response, Request, NextFunction } from "express";
+import jwt, { JwtPayload } from "jsonwebtoken";
+import { IUser } from "../model/User.js";
 
-export interface AuthenticatedRequest extends Request{
-    user?:IUser | null;
+export interface AuthenticatedRequest extends Request {
+  user?: IUser | null;
 }
 
-export const isAuth = async(req:AuthenticatedRequest,res:Response,next:NextFunction):Promise<void> =>{
-    try{
-        const authHeader=req.headers.authorization;
+export const isAuth = async (
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const authHeader = req.headers.authorization;
 
-        if(!authHeader || !authHeader.startsWith("Bearer ")){
-            res.status(401).json({
-                message:"please login no auth-header",
-
-            })
-            return;
-        }
-
-        const token=authHeader.split(" ")[1]
-        
-        if(!token){
-            res.status(401).json({
-                message:"please login-token missing",
-            })
-            return;
-        }
-
-        const decodedValue=jwt.verify(token,process.env.JWT_SEC as string) as JwtPayload;
-
-        if(!decodedValue || !decodedValue.user){
-            res.status(401).json({
-                message:"invalid token",
-            })
-            return;
-        }
-
-        req.user=decodedValue.user;
-        next();
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      res.status(401).json({
+        message: "please login no auth-header",
+      });
+      return;
     }
-    catch(error){
-        res.status(500).json({
-            message:'please login-jwt error',
-        })
+
+    const token = authHeader.split(" ")[1];
+
+    if (!token) {
+      res.status(401).json({
+        message: "please login-token missing",
+      });
+      return;
     }
+
+    console.log("TOKEN:", token);
+    console.log("JWT_SEC:", process.env.JWT_SEC);
+
+    const decodedValue = jwt.verify(
+      token,
+      process.env.JWT_SEC as string
+    ) as JwtPayload;
+
+    console.log("DECODED:", decodedValue);
+
+    if (!decodedValue || !decodedValue.user) {
+      res.status(401).json({
+        message: "invalid token",
+      });
+      return;
+    }
+
+    req.user = decodedValue.user;
+    next();
+  } catch (error) {
+    console.log("========== JWT ERROR ==========");
+    console.error(error);
+    console.log("===============================");
+
+    res.status(500).json({
+      message: "please login-jwt error",
+    });
+  }
 };

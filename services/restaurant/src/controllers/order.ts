@@ -488,3 +488,32 @@ export const updateOrderStatusRider=trycatch(async(req,res)=>{
 })
   }
 })
+
+
+export const markOrderPaid = trycatch(async (req, res) => {
+  if (req.headers["x-internal-key"] !== process.env.INTERNAL_SERVICE_KEY) {
+    return res.status(403).json({
+      message: "Forbidden",
+    });
+  }
+
+  const { orderId, paymentId } = req.body;
+
+  const order = await Order.findById(orderId);
+
+  if (!order) {
+    return res.status(404).json({
+      message: "Order not found",
+    });
+  }
+
+  order.paymentStatus = "paid";
+  order.paymentId = paymentId;
+
+  await order.save();
+
+  res.json({
+    success: true,
+    message: "Payment Updated Successfully",
+  });
+});
